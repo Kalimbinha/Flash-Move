@@ -2,26 +2,20 @@ import sys
 import pygame
 import config
 import matplotlib.pyplot as plt
-import matplotlib
 from datetime import datetime
 
 from simulation import setup_simulation
 from visualization import Renderer, UIController
-
-# Usar backend que não requer interface gráfica durante a simulação
-matplotlib.use('Agg')
 
 
 def generate_charts(metrics, couriers, all_orders, config):
     """Gera gráficos com os dados da simulação"""
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
-    # Configurar estilo
     plt.style.use('dark_background')
     fig = plt.figure(figsize=(16, 10))
     fig.suptitle('Flash Move - Relatório da Simulação', fontsize=20, fontweight='bold', y=0.98)
     
-    # 1. Gráfico de Pizza - Distribuição de Pedidos
     ax1 = plt.subplot(2, 3, 1)
     labels = ['Completados', 'Desistências', 'Em Andamento', 'Na Fila']
     sizes = [
@@ -37,7 +31,6 @@ def generate_charts(metrics, couriers, all_orders, config):
             shadow=True, startangle=90, textprops={'fontsize': 10, 'weight': 'bold'})
     ax1.set_title('Distribuição de Pedidos', fontsize=12, fontweight='bold', pad=15)
     
-    # 2. Gráfico de Barras - Desempenho dos Entregadores
     ax2 = plt.subplot(2, 3, 2)
     courier_names = [c.name for c in couriers]
     deliveries = [c.total_deliveries for c in couriers]
@@ -60,7 +53,6 @@ def generate_charts(metrics, couriers, all_orders, config):
     ax2_twin.tick_params(axis='y', labelcolor='#FFDC64')
     ax2.grid(axis='y', alpha=0.3, linestyle='--')
     
-    # Adicionar valores nas barras
     for bar in bars1:
         height = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width()/2., height,
@@ -70,7 +62,6 @@ def generate_charts(metrics, couriers, all_orders, config):
         ax2_twin.text(bar.get_x() + bar.get_width()/2., height,
                      f'{height:.1f}%', ha='center', va='bottom', fontsize=9, fontweight='bold')
     
-    # 3. Gráfico de Métricas Gerais
     ax3 = plt.subplot(2, 3, 3)
     metrics_labels = ['Total\nPedidos', 'Completados', 'Desistências', 'Acidentes']
     metrics_values = [
